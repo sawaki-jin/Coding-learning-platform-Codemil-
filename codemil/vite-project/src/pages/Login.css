@@ -1,0 +1,176 @@
+/* デフォルトに近いシンプルなスタイル */
+
+.login-wrapper {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 16px 24px;
+  background: #fff; /* ← 背景を白に変更 */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  /* 画像を背景に設定 */
+  background-image: url('/site-icon.png');
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 180px 80px; /* ← 画像サイズを大きく */
+}
+
+.logo-space {
+  height: 30px;
+  margin-bottom: 32px; /* ← 画像下に空白を追加 */
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 28px;
+  color: #222;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border: 1.5px solid #888;
+  outline: none;
+  background: #f7f7f7;
+}
+
+
+
+/* パスワード欄（👁ボタン付き） */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 38px; /* アイコン分のスペース */
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  padding: 0;
+}
+
+
+
+/* リンクとボタン */
+
+.links {
+  text-align: right;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.links a {
+  color: #1976d2;
+  text-decoration: underline;
+  margin-left: 10px;
+  transition: color 0.2s;
+}
+
+.links a:hover {
+  color: #0d47a1;
+}
+
+.links a:last-child {
+  display: none;
+}
+
+.login-button {
+  display: block;
+  margin: 0 auto 10px auto;
+  padding: 10px 0;
+  width: 100%;
+  font-size: 16px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.login-button.google {
+  width: 100%;           /* ログインボタンと同じ幅にする */
+  min-width: unset;      /* 最低幅の指定を解除 */
+  padding: 10px 0;       /* ログインボタンと同じ高さにする */
+  font-size: 16px;
+  background: #fff;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+  gap: 8px;
+}
+
+/* Googleログインボタン内の画像サイズ・位置調整 */
+.login-button.google img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 8px;
+  margin-bottom: 2px;
+}
+
+.login-button:hover {
+  background: #0d47a1;
+}
+
+.login-button.google:hover {
+  background: #e3f2fd;
+}
+
+.create-account-link {
+  display: block;
+  margin: 18px auto 0 auto;
+  width: fit-content;
+  padding: 10px 24px;
+  background: #1976d2;      /* ← 単色（青）に変更 */
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 24px;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 8px #90cdf444;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.create-account-link:hover {
+  background: #0d47a1;      /* ← ホバー時も単色で濃い青 */
+  color: #fff;
+  transform: scale(1.05);
+}

@@ -1,0 +1,34 @@
+/* 開いている(選択)カテゴリだけ、やや太め */
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"]){
+  height: auto !important;
+  min-height: 18px;            /* ← 前回より+4pxくらいの感覚 */
+  padding: 3px 8px !important; /* ← 触りやすさも少しUP */
+  display: flex;
+  align-items: flex-start;      /* 文字は上寄せ */
+  overflow: visible;
+}
+
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"]) .blocklyTreeLabel{
+  line-height: 1.1 !important; /* 文字は潰さない */
+  position: relative;
+  top: -3px;                    /* 背景を少し見せつつ上に寄せる */
+  white-space: nowrap;
+}
+
+/* 左の色バー(任意) */
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"])::before,
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"]) .blocklyTreeIcon{
+  align-self: stretch;
+}
+
+/* 選択中カテゴリ: 文字を中央寄せにして少しだけ下へ */
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"]){
+  align-items: center;          /* 上寄せ → 中央寄せ */
+}
+
+.blocklyToolboxDiv .blocklyTreeRow:is(.blocklyTreeSelected,[aria-selected="true"]) .blocklyTreeLabel{
+  line-height: 1.1 !important;
+  position: relative;
+  top: 0;                       /* 以前の -3px をリセット */
+  transform: translateY(1px);   /* ← ほんの少しだけ下へ(1px) */
+}

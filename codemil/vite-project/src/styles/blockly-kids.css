@@ -1,0 +1,78 @@
+.blocklyTreeLabel,
+.blocklyFlyoutLabelText {
+    font-family: 'Rounded Mplus 1c', 'Nunito', sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* ===== ツールボックス ===== */
+.blocklyToolboxDiv {
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    background:#fff;
+}
+.blocklyToolboxDiv .blocklyTreeRow.selected {
+    background:#fff7d6!important;
+    transform:translateX(3px);
+    transition:all .15s ease;
+}
+
+/* カテゴリアイコン */
+.blocklyToolboxDiv .icon { position:relative;padding-left:32px; }
+.blocklyToolboxDiv .icon::before{
+    content:'';position:absolute;left:6px;top:50%;
+    width:20px;height:20px;margin-top:-10px;
+    background-size:20px 20px;background-repeat:no-repeat;
+}
+.cat-control.icon::before { background-image:url('/src/blockly/icons/control.svg'); }
+.cat-loop.icon::before    { background-image:url('/src/blockly/icons/loop.svg'); }
+.cat-math.icon::before    { background-image:url('/src/blockly/icons/math.svg'); }
+.cat-text.icon::before    { background-image:url('/src/blockly/icons/text.svg'); }
+.cat-list.icon::before    { background-image:url('/src/blockly/icons/list.svg'); }
+.cat-var.icon::before     { background-image:url('/src/blockly/icons/var.svg'); }
+.cat-func.icon::before    { background-image:url('/src/blockly/icons/func.svg'); }
+
+/* ===== フライアウト ===== */
+.blocklyFlyoutBackground{
+    stroke:#9ec9f5;stroke-width:2;fill:#fff;fill-opacity:.95;
+    rx:8;ry:8;
+}
+.blocklyFlyout .blocklyScrollbarHandle{ fill:#9ec9f5; }
+.blocklyFlyout .blocklyScrollbarBackground{ fill-opacity:0; }
+
+/* ===== ワークスペース背景 ===== */
+.blocklyMainBackground{ fill:#fffdf7; }
+.blocklyGridPattern line{ stroke:#eee;stroke-width:1; }
+
+/* ===== ブロック操作アニメ ===== */
+.blocklyDragging>.blocklyPath{
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.12));
+}
+@keyframes kidsBounce{
+    0%{transform:scale(1) translateY(0);}
+    40%{transform:scale(1.05) translateY(-4px);}
+    70%{transform:scale(0.97) translateY(2px);}
+    100%{transform:scale(1) translateY(0);}
+}
+.blocklyDraggable:not(.blocklyDragging).blocklySelected>.blocklyPath{
+    animation:kidsBounce .18s ease-out;
+}
+
+/* ===== ゴミ箱・ズームボタン ===== */
+/* ① 余計な width/height を削除してデフォルト寸法を維持
+   ② アイコンだけを少し縮小する */
+.blocklyTrash>image,
+.blocklyZoom>image{
+    transform:scale(.8);      /* 視覚的に小さく見せる */
+    transform-origin:center;
+    opacity:.9;
+}
+/* ゴミ箱の背景色だけ楕円で描画 */
+.blocklyTrashBackground{
+    fill:#ff8b94;
+    rx:20; ry:20;
+}
+
+/* ===== “見え残り” スクロールバー対策 ===== */
+svg[display='none']{ display:none!important; }

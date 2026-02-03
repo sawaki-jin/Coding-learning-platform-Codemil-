@@ -1,0 +1,606 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+    Global base (ライト固定)
+   ========================= */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* ダーク反転を完全に無効化 */
+  color-scheme: light;
+
+  /* 常にライト配色 */
+  color: #213547;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --monaco-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                  "Liberation Mono", "Courier New", monospace;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover { color: #535bf2; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+/* ====== 角を斜めにカットしたカード（画像のプリント風） ====== */
+#app-content .notched-card {
+  position: relative;
+  /* 枠表現用のパラメータ */
+  --b: 2px;          /* 枠の太さ */
+  --r: 20px;         /* 角丸 */
+  --notch: 26px;     /* 斜めカットの大きさ */
+  border-radius: var(--r);
+  /* 右上と左下を斜めにカット */
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    var(--notch) 100%,
+    0 calc(100% - var(--notch))
+  );
+}
+
+/* 疑似要素で枠（外側）と白背景（内側）を作る */
+#app-content .notched-card::before,
+#app-content .notched-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+}
+
+/* 外側（枠色）: 親の color を使用 */
+#app-content .notched-card::before {
+  background: currentColor;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    var(--notch) 100%,
+    0 calc(100% - var(--notch))
+  );
+  z-index: 0;
+}
+
+/* 内側（白）: 内側にオフセットし、ノッチも枠分だけ小さく */
+#app-content .notched-card::after {
+  inset: var(--b);
+  border-radius: calc(var(--r) - var(--b));
+  background: #ffffff;
+  clip-path: polygon(
+    0 0,
+    calc(100% - (var(--notch) - var(--b))) 0,
+    100% calc(var(--notch) - var(--b)),
+    100% 100%,
+    calc(var(--notch) - var(--b)) 100%,
+    0 calc(100% - (var(--notch) - var(--b)))
+  );
+  z-index: 0;
+}
+
+/* コンテンツは枠(疑似要素)の上に載せる */
+#app-content .notched-card > * { position: relative; z-index: 1; }
+
+/* 説明文の行数を抑えて高さを節約 */
+#app-content .clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* デフォルトボタンはライト基調 */
+  #app-content .notched-card {
+    --r: 22px;
+    --notch: 30px;
+  }
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f9f9f9;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover
+button:focus,
+button:focus-visible
+
+/* ===== メモドック ===== */
+.memo-dock {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 420px;
+  background: #fff;
+  border: 1px solid #999;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.memo-dock .tab-bar {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  background: #f7f7f7;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.memo-dock .tab-btn {
+  flex: 1;
+  padding: 6px 0;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+}
+.memo-dock .tab-btn.active {
+  font-weight: 600;
+  border-bottom-color: #0d6efd;
+}
+.memo-dock .tab-btn:hover:not(.active) { background: #eee; }
+.memo-dock .tab-close { width: 38px; cursor: pointer; color: #666; }
+.memo-dock .tab-close:hover { color: #000; }
+
+.memo-dock .body {
+  padding: 10px;
+  overflow: auto;
+}
+.memo-dock textarea {
+  width: 100%;
+  height: 220px;
+  resize: none;
+  font-family: sans-serif;
+}
+.memo-dock canvas {
+  border: 1px solid #ccc;
+  width: 100%;
+  height: 220px;
+  touch-action: none;
+}
+.memo-dock .clear-btn {
+  margin-top: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.memo-dock .drag-bar {
+  height: 20px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+  cursor: move;
+}
+
+/* ====== Blockly調整 ====== */
+svg[display="none"] { display: none !important; }
+
+.blocklyMainBackground {
+  stroke: #999;
+  stroke-width: 2px;
+  fill: #fffdf7;
+}
+
+.blocklyToolboxDiv {
+  border-left: 1px solid #999;
+  border-top: 1px solid #999;
+  border-bottom: 1px solid #999;
+  margin: 0;
+  padding-top: 1px;
+}
+
+/* Blockly を前面に */
+.blocklyToolboxDiv,
+.blocklyFlyout { z-index: 30 !important; }
+.blocklyWidgetDiv,
+.blocklyDropDownDiv,
+.blocklyTooltipDiv { z-index: 40 !important; }
+
+.blocklyOverlayFix { pointer-events: none; }
+
+/* 汎用ボタンクラス */
+.btn { @apply px-5 py-3 rounded border bg-blue-100 text-sm hover:bg-gray-100; }
+
+/* テキスト選択を許可 */
+#root, #root * {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
+}
+
+/* ====== shadcn/tailwindトークン(ライト固定) ====== */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  /* .darkが付いても同じ(=常にライト) */
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  /* Tailwind基底 */
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* ====== アプリ全体フォントサイズ制御 ====== */
+#app-content { font-size: var(--content-font-size, 16px); }
+#app-content * { font-size: inherit !important; }
+
+/* ====== QPヘッダー ====== */
+#app-content .qp-header,
+#app-content .qp-header * {
+  font-size: 18px !important;
+  line-height: 1.35; /* 好みで微調整: 1.3〜1.4 推奨 */
+}
+@media (max-width: 640px) {
+  #app-content .qp-header { gap: 8px; padding: 8px 12px; }
+}
+
+/* ====== Monacoエディタ ====== */
+.monaco-editor,
+.monaco-editor .view-lines,
+.monaco-editor .view-line,
+.monaco-editor .mtk,
+.monaco-editor .margin,
+.monaco-editor .line-numbers {
+  font-family: var(--monaco-mono) !important;
+  font-variant-ligatures: none !important;
+  -webkit-font-feature-settings: "liga" 0, "calt" 0 !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Monacoのサイズ(必要に応じて変更) */
+#app-content .monaco-editor,
+#app-content .monaco-editor * {
+  font-size: 20px !important;
+  line-height: 25px !important;
+  font-family: var(--monaco-mono) !important;
+  font-variant-ligatures: none !important;
+  -webkit-font-feature-settings: "liga" 0, "calt" 0 !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+  letter-spacing: 0 !important;
+}
+
+.navbar-breadcrumb a,
+.navbar-breadcrumb a:link,
+.navbar-breadcrumb a:visited,
+.navbar-breadcrumb a:hover,
+.navbar-breadcrumb a:focus,
+.navbar-breadcrumb a:active {
+  color: inherit !important;
+}
+
+/* ====== ナビバー（上部ツールバー）フォント統一 ====== */
+.app-navbar, .app-navbar * {
+  font-size: var(--navbar-font-size, 14px) !important;
+  line-height: 1.2 !important;
+}
+
+/* ======  フォームのライト固定 ====== */
+input, select, textarea, button { color-scheme: light; }
+
+/* ====== トップページヘッダー専用フォントサイズ制御 ====== */
+#app-content .top-header-text {
+  font-size: 1.6rem !important; /* base: text-4xl → 少し拡大 */
+  font-weight: 900 !important;  /* font-black */
+  line-height: 1.15 !important;
+  padding-left: 0.5rem !important; /* 右にずらす */
+  padding-top: 0.5rem !important;
+}
+
+@media (min-width: 768px) {
+  #app-content .top-header-text {
+    font-size: 1.7rem !important; /* md幅でさらに僅かに拡大 */
+  }
+}
+
+/* 挨拶（小見出し）用調整 */
+#app-content .header-greeting {
+  font-size: 1.2rem !important; /* やや小さめ */
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  color: #6b7280; /* gray-500 */
+}
+
+/* ===== トップページ2カラムレイアウト調整 ===== */
+/* 左上ボックス */
+#app-content .top-left-box {
+  font-size: 1rem !important; /* グローバル変更に影響されない固定値 */
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 8px;
+  background-color: #fafafa; /* gray-50 */
+}  
+/* 右上ボックス */
+#app-content .top-right-box {
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 8px;
+  background-color: #fafafa; /* gray-50 */
+}
+
+/* ====== トップ右側メニュー ====== */
+#app-content .menu-grid {
+  display:grid;
+  gap:2px;
+  padding:6px;
+  box-sizing:border-box;
+}
+#app-content .menu-bg-note {
+  position: relative;
+  padding: 16px 24px 24px 64px; /* 上部余白を広げて見出し線スペース確保 */
+  border: 1px solid #d8e2f0;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    /* 縦の点線 (ミシン目) */
+    linear-gradient(to bottom, #ccc 50%, transparent 50%),
+    /* 上部マスク (罫線を隠す用) */
+    linear-gradient(to bottom, #fff 50px, transparent 50px),
+    /* 横罫線 */
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, #e0ebf5 29px, #e0ebf5 30px);
+  background-size:
+    1px 6px,       /* 点線サイズ */
+    100% 100%,     /* マスクサイズ */
+    100% 30px;     /* 横罫線間隔 */
+  background-position:
+    50px 0,        /* 点線位置 (左から50px) */
+    0 0,           /* マスク位置 */
+    0 80px;        /* 横罫線開始位置 */
+  background-repeat:
+    repeat-y,
+    no-repeat,
+    repeat;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+#app-content .menu-bg-note::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 30px;
+  /* パンチ穴 (リング状) */
+  background-image: radial-gradient(circle at center, transparent 5px, #ccc 6px, transparent 7px);
+  background-size: 30px 30px;
+  background-repeat: repeat-y;
+  background-position: center top;
+  pointer-events: none;
+}
+/* ノート上では .menu-item のカード装飾を無効化して付箋が直接載るようにする */
+#app-content .menu-bg-note .menu-item {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+#app-content .menu-bg-note .menu-item::before { content: none; }
+#app-content .whiteboard-surface {
+  position:relative;
+  background:linear-gradient(180deg,#ffffff 0%,#fefefe 55%,#f7f7f7 100%);
+  border:3px solid #e6e6e6;
+  border-radius:20px;
+  box-shadow:inset 0 0 0 2px #ffffff, 0 6px 20px rgba(0,0,0,.12);
+  padding:18px 22px 22px;
+  z-index:0; /* 最背面: 付箋より下 */
+}
+/* グリッド/薄い罫線を重ねてホワイトボード感を演出 */
+#app-content .whiteboard-surface::before {
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(#e3e3e3 0 0),
+    linear-gradient(90deg,#e3e3e3 0 0);
+  background-size:100% 1px,1px 100%;
+  background-repeat:repeat;
+  opacity:.12;
+  pointer-events:none;
+  z-index:0;
+}
+/* 角のテカリ */
+#app-content .whiteboard-surface::after {
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 15% 12%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+             radial-gradient(circle at 85% 18%, rgba(255,255,255,.6), rgba(255,255,255,0) 55%);
+  pointer-events:none;
+  z-index:-2;
+}
+/* 付箋がボード上に浮いて見えるように z-index を設定 */
+#app-content .menu-item { z-index:2; }
+#app-content .menu-title { z-index:2; }
+#app-content .menu-postit {
+  position:relative;
+  display:inline-block;
+  background:#faf7e0;
+  color:#5d593f;
+  padding:15px 12px 12px;
+  width:14.5em;
+  font-size:1rem;
+  line-height:1.3;
+  font-weight:700;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  box-shadow:-2px 2px 6px rgba(0,0,0,.25);
+  transform:rotate(var(--note-rot,3deg));
+  box-sizing:border-box;
+  margin: auto;
+}
+/* クリップ/テープ疑似要素 (画像なければグラデーションで代用) */
+#app-content .menu-postit::after {
+  content:"";
+  position:absolute;
+  top:-14px; left:22px;
+  width:50px; height:26px;
+  background:linear-gradient(135deg,#f8f2c4 0%,#e9e098 100%);
+  border-radius:4px;
+  box-shadow:0 2px 4px rgba(0,0,0,.25);
+  opacity:.9;
+}
+/* 2枚目/3枚目風バリエーション */
+#app-content .menu-postit[data-note="2"] { --note-rot:5deg; left:8px; }
+#app-content .menu-postit[data-note="3"] { --note-rot:-3deg; width:14.5em; }
+/* 下線風 span */
+#app-content .menu-postit span { display:block; border-bottom:1px dotted #5d593f; }
+#app-content .menu-title {
+  font-size:1.8rem !important; /* 1.25rem → 1.4rem 拡大 */
+  font-weight:700;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  margin-bottom:12px;
+  padding-left:8px;
+  padding-bottom:8px; /* 二重下線のスペース */
+  color:#333;
+  text-align: center;
+  position: relative;
+  display: inline-block; /* テキスト幅に合わせる */
+  margin-inline: auto; /* 中央寄せ */
+  font: optional;
+}
+/* 二重のオレンジ下線 */
+#app-content .menu-title::after {
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:6px; /* 2px + 間隔2px + 2px */
+  background:
+    linear-gradient(#f0af40,#f59e0b) 0 0/100% 2px no-repeat,
+    linear-gradient(#f59e0b,#f59e0b) 0 4px/100% 2px no-repeat;
+  pointer-events:none;
+}
+/* 付箋ホバー時の上下アニメーション（回転を保持） */
+@keyframes postit-bob {
+  0%,100% { transform: rotate(var(--note-rot,3deg)) translateY(0); }
+  50% { transform: rotate(var(--note-rot,3deg)) translateY(-8px); }
+}
+#app-content .menu-postit:hover {
+  animation: postit-bob .9s ease-in-out infinite;
+  box-shadow: -3px 6px 14px rgba(0,0,0,.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  #app-content .menu-postit:hover { animation:none; transform: rotate(var(--note-rot,3deg)) translateY(-4px); }
+}
+
+/* ===== iPad 6th gen landscape only: min-height 75vh ===== */
+/* iPad 6th gen: 1024x768 CSS px, devicePixelRatio=2 */
+@media screen and (device-width: 1024px) and (device-height: 768px) and (orientation: landscape) and (-webkit-min-device-pixel-ratio: 2) {
+  .minh-ipad6-landscape { height: 65vh !important; }
+}
+
+/* ===== iPad 調整: 付箋サイズと余白最適化 ===== */
+/* iPad (共通) のとき、付箋メニューが“すかすか”に見えないように調整 */
+@media screen and (device-width: 1024px) and (device-height: 768px) and (-webkit-min-device-pixel-ratio: 2),
+       screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-min-device-pixel-ratio: 2) {
+  /* ノート背景の内側余白とアイテム間隔を少し詰める */
+  #app-content .menu-bg-note {
+    padding: 14px 20px 22px 56px;
+    gap: 8px;
+  }
+
+  /* 付箋自体をやや大きく、文字も少しだけ拡大 */
+  #app-content .menu-postit {
+    width: 16rem;
+    height: 13%;
+    margin: 20px auto;
+  }
+
+  /* バリエーション付箋も幅を追従 */
+  #app-content .menu-postit[data-note="3"] { width: 15rem; }
+  #app-content .menu-postit[data-note="2"] { width: 15rem; }
+}
+
+/* ===== Tablet Landscape: Topページレイアウト幅の見直し ===== */
+/* 幅768px以上〜1368px程度までのタブレット横向きで2カラムを最適化 */
+@media screen and (orientation: landscape) and (min-width: 768px) and (max-width: 1200px) {
+  /* 768〜1023pxでも横並びにする（Tailwindのlg未満でも行方向を強制） */
+  #app-content .top-layout { flex-direction: row !important; }
+
+  /* 左右の比率をわずかに左広めに。PCは既存Tailwindが効くのでここはタブレット向け */
+  #app-content .top-left-box { width: 56% !important; }
+  #app-content .menu-panel { width: 44% !important; }
+
+  /* ノート面の最低高さもタブレット向けに少し抑える */
+  #app-content .menu-bg-note { height: 70vh; }
+  /* ホワイトボードの高さも調整 */
+  #app-content .whiteboard-surface { max-height: 50vh; }
+}

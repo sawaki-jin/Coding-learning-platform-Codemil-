@@ -1,0 +1,9 @@
+codemil/src/credentials/serviceAccount.json
+codemil/src/credentials/serviceAccount.json
+kakunin/src/credentials/serviceAccount.json
+*.env
+.env.*
+**/credentials/
+**/serviceAccount*.json
+**/firebaseConfig.*
+**/*firebase*key*

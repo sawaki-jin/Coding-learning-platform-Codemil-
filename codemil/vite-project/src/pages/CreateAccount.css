@@ -1,0 +1,57 @@
+.radio-wrapper {
+    display: flex;           /* 横並び */
+    flex-wrap: wrap;         /* 幅が足りなければ折り返し */
+    gap: 16px;               /* ボタン同士の間隔 */
+    border: 1px solid #333;  /* 枠線 */
+    border-radius: 4px;      /* 角丸 */
+    padding: 12px;           /* 内側の余白 */
+    margin-top: 8px;         /* 上との余白 */
+}
+
+.radio-wrapper label {
+    /*  display: flex;           /* ラジオボタンとテキストを横に */
+    align-items: center;     /* 縦方向中央寄せ */
+    gap: 6px;                /* ボタンとテキストの間隔 */
+    margin: 0;
+}
+
+.birthdate-wrapper select {
+    margin-right: 8px;
+    padding: 6px;
+    font-size: 1rem;
+}
+
+.back-login-button {
+  background: none;
+  border: none;
+  color: #3366cc;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 16px;
+  padding: 0;
+  transition: color 0.2s;
+}
+.back-login-button:hover {
+  color: #254a91;
+}
+
+.login-bg-lightblue {
+  min-height: 100vh;
+  background: #eaf4fb;
+}
+/* CreateAccount.css */
+.error-text {
+  color: red;
+}
+
+
+.logo-and-space {
+  width: 180px;
+  height: 80px;
+  background-image: url('/site-icon.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* 縦横比を保って収める */
+  margin-bottom: 6px; /* 下に余白をつける */
+}
